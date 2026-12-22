@@ -10,20 +10,31 @@ export default function BagRender(){
     const section=player.parentElement!
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
     let visible=false
+    let introEndsAt=0
     let timer:number | undefined
     function sync(){
       window.clearTimeout(timer)
       const active=visible && !motion.matches
-      section.classList.toggle('running',active)
+      // Keep the compact layout through the exit fade.
+      if(visible && !section.classList.contains('running')){
+        section.classList.add('running')
+        if(active)introEndsAt=performance.now()+2450
+      }
       if(!active){
         player.pause()
-        if(player.currentTime) player.currentTime=0
         return
       }
-      // Let the heading settle before starting the original title sequence.
-      timer=window.setTimeout(()=>{if(Array.from(document.querySelectorAll<HTMLVideoElement>('#bagalong video')).every(v=>v.paused)) player.play().catch(()=>{})},2450)
+      timer=window.setTimeout(()=>{
+        const videos=document.querySelectorAll<HTMLVideoElement>('#bagalong video')
+        if(Array.from(videos).every(v=>v.paused)) player.play().catch(()=>{})
+      },Math.max(0,introEndsAt-performance.now()))
     }
     const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting){
+        section.classList.remove('running')
+        introEndsAt=0
+        if(player.currentTime>0)player.currentTime=0
+      }
       const next=entry.intersectionRatio>=0.5
       if(next!==visible){
         visible=next

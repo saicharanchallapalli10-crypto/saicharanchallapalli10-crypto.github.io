@@ -16,7 +16,7 @@ nav span{position:absolute;inset:0;background:linear-gradient(155deg,#fcfcfc,#e8
 nav a{position:relative;text-align:center;line-height:44px;text-decoration:none;font-size:clamp(11px,3.1vw,15px);white-space:nowrap;font-weight:700;color:var(--ink)}
 nav a:hover,nav a[aria-current]{color:var(--accent)}
 section{min-height:90svh;display:grid;align-items:center;padding:110px var(--gap) 70px;gap:var(--gap)}
-#projects section:nth-child(odd){background:var(--wash)}
+#projects > .project-section{background:var(--paper)}
 
 
 small{font:600 .75rem/1.65 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -41,11 +41,12 @@ object{display:block;width:100%;height:75vh;border-radius:14px}
 
 
 
+#projects .bag-video,#projects .divider{background:#f8f7f3}
 #projects .bag-video{
  --top:clamp(100px,13svh,148px);
  --title:clamp(32px,3.1vw,52px);
  display:flex;flex-direction:column;gap:0;align-items:center;overflow:clip;
- min-height:100svh;padding:var(--top) 5vw 36px;background:white;text-align:center;
+ min-height:100svh;padding:var(--top) 5vw 36px;text-align:center;
 }
 .bag-video h2{margin:0;font-size:var(--title)}
 .bag-video p{margin:12px 0 26px;font-size:clamp(15px,1.35vw,21px);line-height:1.4;text-wrap:balance}

@@ -47,7 +47,6 @@
  .report,.catalog{padding-top:90px}
 }
 
-#projects .bag-video{background:white}
 .bag-video video{
  width:min(100%,1160px,calc(118svh - 145px));aspect-ratio:16/9;display:block;
  border-radius:clamp(12px,1.5vw,24px);box-shadow:0 14px 44px #0001;

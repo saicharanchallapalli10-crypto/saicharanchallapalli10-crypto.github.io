@@ -85,3 +85,9 @@
 .original-report p+p{margin-top:1em}
 .original-report summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .original-report details{padding:14px 0;border-block:1px solid var(--line)}
+
+/* Use a single hairline at each section boundary, including the existing dividers. */
+#projects > :is(.bag-video,.project-section,.divider,#about.profile,.contact-info,.catalog,.inline-resume),
+.catalog + .inline-resume,footer > .contact-info{
+  border-top:1px solid rgb(0 0 0 / 9%);
+}

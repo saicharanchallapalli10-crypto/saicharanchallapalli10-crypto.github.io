@@ -17,25 +17,29 @@ export default function Navigation(){
     const grid=document.querySelector('#all-projects')
     const resume=document.querySelector('.inline-resume')
     if(!grid || !resume)return
+    const motion=matchMedia('(prefers-reduced-motion: no-preference)')
+    const sections=document.querySelectorAll<HTMLElement>(
+      '#projects > section, #all-projects, #all-projects + .contact-info, .inline-resume'
+    )
     function update(){
+      const height=window.innerHeight
+      // Fade only near the viewport edges, even for tall project reports.
+      const opacity=Array.from(sections,section=>{
+        const {top,bottom}=section.getBoundingClientRect()
+        const visibleEdge=Math.min(height-top,bottom)/height
+        const t=Math.min(1,Math.max(0,(visibleEdge-.1)/.56))
+        return motion.matches && t<1 ? String(t*t*(3-2*t)) : ''
+      })
       const line=window.innerHeight*.55
       setVisibleTab(resume!.getBoundingClientRect().top<=line?3:grid!.getBoundingClientRect().top<=line?2:about && about.getBoundingClientRect().top<=line?1:0)
+      sections.forEach((section,i)=>{section.style.opacity=opacity[i]})
     }
     const observer=new IntersectionObserver(update,{threshold:0})
     if(about)observer.observe(about)
     observer.observe(grid)
     observer.observe(resume)
-    const fade=new IntersectionObserver(entries=>{
-      for(const entry of entries){
-        if(!entry.isIntersecting)continue
-        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-          entry.target.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'})
-        }
-        fade.unobserve(entry.target)
-      }
-    })
-    if(path==='/')fade.observe(grid)
-    fade.observe(resume)
+    sections.forEach(section=>observer.observe(section))
+    motion.addEventListener('change',update)
     update()
     window.addEventListener('scroll',update,{passive:true})
     window.addEventListener('resize',update)
@@ -43,7 +47,8 @@ export default function Navigation(){
       window.removeEventListener('scroll',update)
       window.removeEventListener('resize',update)
       observer.disconnect()
-      fade.disconnect()
+      motion.removeEventListener('change',update)
+      sections.forEach(section=>section.style.removeProperty('opacity'))
     }
   },[path])
   useEffect(()=>{

@@ -1,3 +1,4 @@
+import ContactInfo from '../contact-info'
 
 import ResumeSection from '../resume/section'
 import {projects} from './catalog'
@@ -13,5 +14,6 @@ export default function ProjectsEnd({embedded=false}:{embedded?:boolean}){
       </a>)}</div>
   </div>
 
+  <ContactInfo/>
   <ResumeSection embedded/></>
 }

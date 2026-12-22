@@ -1,5 +1,5 @@
 import Profile from './about/profile'
-import ContactInfo from './contact-info'
+
 import ProjectsEnd from './projects/end'
 import Hero from './hero'
 import BagRender from './bag-render'
@@ -20,7 +20,7 @@ export default function Home(){
       <ProjectGrid project={getProject('power-meter')!}/>
       <ProjectGrid project={getProject('audio-analyzer')!}/>
       <Profile/>
-      <ContactInfo/>
+
       <ProjectsEnd embedded/>
     </div>
   </main>

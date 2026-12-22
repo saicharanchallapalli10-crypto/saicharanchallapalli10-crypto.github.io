@@ -85,3 +85,12 @@ object{display:block;width:100%;height:75vh;border-radius:14px}
 @media(max-width:760px){
  .inline-resume{min-height:65svh;display:grid;align-items:center}
 }
+
+.site-footer{padding:3.5rem 6% 2rem;background:#fafafaeb;backdrop-filter:blur(32px);border-top:1px solid #00000018}
+.footer-inner{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:2.5rem;border-bottom:1px solid #00000018}
+.footer-heading{margin:0 0 1rem;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#595959}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.footer-link{display:inline-flex;align-items:center;gap:8px;color:#303030;font-size:.95rem;text-decoration:none}
+.footer-link:hover,.footer-link:focus-visible{text-decoration:underline;color:black}
+.footer-link .social-icon{width:1.05rem;height:1.05rem}
+.footer-copyright{margin:1.75rem auto 0;text-align:center;font-size:.8rem;color:#595959}

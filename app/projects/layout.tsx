@@ -1,5 +1,8 @@
+'use client'
+import {usePathname} from 'next/navigation'
 import ContactInfo from '../contact-info'
 
 export default function ProjectsLayout({children}:{children:React.ReactNode}){
-  return <>{children}<footer><ContactInfo/></footer></>
+  const path=usePathname()
+  return <>{children}{path.startsWith('/projects/') && <ContactInfo/>}</>
 }

@@ -157,7 +157,7 @@ export default function Hero(){
           </Link>)}</div>
       </div>
     </div>
-    <a className="explore" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+    <a className="explore" href="#projects">See my projects <span aria-hidden="true">↓</span></a>
   </div></section>
 }
 

@@ -83,10 +83,17 @@
 .returning .spark{animation-delay:var(--lag)}
 
 
-#home .explore{font-size:clamp(17px,1.55vw,24px);letter-spacing:-.03em}
+#home .explore{font-size:clamp(19px,1.85vw,28px);letter-spacing:-.03em}
 @media(prefers-reduced-motion:no-preference){
  #home .explore:not(:focus):not(:hover){
    animation:appear .42s 2.52s backwards, breathe 2.4s 3.1s ease-in-out infinite;
  }
 }
-@keyframes breathe{0%,100%{opacity:1}50%{opacity:.58}}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.78}}
+
+#home .explore{padding:4px 18px;box-shadow:0 4px 22px #0001;border:1px solid #0002}
+@media(prefers-reduced-motion:no-preference){
+ #home .explore span{animation:cue-nudge 2.4s ease-in-out infinite}
+ @keyframes cue-nudge{50%{transform:translateY(4px)}}
+}
+#home .explore{background:#000;color:#fff}

@@ -48,6 +48,6 @@ export function Film({render=false,detail}:{render?:boolean,detail:boolean}){
           src={'/bagalong/'+file+(size==='mobile'?'-mobile':'')+'.'+format} type={'video/'+format}/>
       ))}
     </video>
-    <figcaption>{title}{render && <span>Render produced by a member of the BagAlong mechanical team.</span>}</figcaption>
+    <figcaption>{title}{render && <span>Render produced by BagAlong Mechanical Team</span>}</figcaption>
   </figure>
 }

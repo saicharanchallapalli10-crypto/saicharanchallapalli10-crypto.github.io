@@ -40,14 +40,14 @@ export default function BagRender(){
     }
   },[])
   return <section className="bag-video" aria-labelledby="bag-title">
-    <h2 id="bag-title">BAG ALONG</h2>
+    <h2 id="bag-title">BagAlong</h2>
     <p>A Forge Hardware Product Lab project with 8 members</p>
     <video ref={video} muted loop playsInline preload="none" poster="/bagalong/highlights.jpg"
       aria-label="BagAlong introduction, automatic following, scissor lift and electronics demonstration">
       <source src="/bagalong/highlights.mp4" type="video/mp4"/>
       <source src="/bagalong/highlights.webm" type="video/webm"/>
     </video>
-    <div className="render-credit">Render produced by a member of the BagAlong mechanical team.</div>
+    <div className="render-credit">Render produced by BagAlong Mechanical Team</div>
     <svg className="bag-scroll" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 3v17m-7-7 7 7 7-7"/>
     </svg>

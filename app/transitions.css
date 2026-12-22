@@ -1,0 +1,18 @@
+#projects .divider{display:block;padding:0;background:white;min-height:85svh}
+.divider-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:85svh;padding-top:80px}
+.divider h2{font-size:clamp(2rem,5.5vw,5.5rem);margin:0 0 3svh}
+.launch-art{width:min(95%,68svh,680px);overflow:hidden}
+.instruments{width:min(92%,1000px)}
+@media(prefers-reduced-motion:no-preference){
+ #projects .launch{min-height:150svh}
+ .launch .divider-inner{position:sticky;top:0;min-height:100svh}
+ .live .spectrum rect{transform-box:fill-box;transform-origin:center bottom;animation:equalize ease-in-out infinite alternate}
+ .live .current{animation:charge 2s linear infinite}
+}
+@keyframes equalize{from{transform:scaleY(.26)}to{transform:scaleY(1.14)}}
+@keyframes charge{to{stroke-dashoffset:-324}}
+@media(max-width:760px){
+ #projects .bench,.bench .divider-inner{min-height:60svh}
+ .divider h2{margin-bottom:5svh}
+ .particle:nth-child(even){display:none}
+}

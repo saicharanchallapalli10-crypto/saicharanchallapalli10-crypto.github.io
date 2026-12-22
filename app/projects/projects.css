@@ -1,0 +1,87 @@
+.project-section,.catalog{
+ display:block;min-height:0;max-width:1440px;margin:auto;
+ padding:clamp(64px,8vw,120px) 5%;scroll-margin-top:70px;
+}
+.report,.catalog{padding-top:110px}
+.project-section h1,.catalog > :is(h1,h2),.project-copy h2{
+ font-size:clamp(1.6rem,2.55vw,2.25rem);line-height:1.18;letter-spacing:-.045em;margin:0 0 20px;
+}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-weight:700;text-decoration:none}
+.project-grid{display:grid;grid-template-columns:minmax(0,57fr) minmax(0,43fr);gap:5%;align-items:start}
+.media-stack{display:grid;gap:28px;min-width:0}
+.media-stack figure{margin:0;min-width:0}
+.media-stack img,.media-stack video,.model,.missing{
+ display:block;width:100%;height:auto;border-radius:18px;background:#f5f5f5;
+}
+.media-stack video{aspect-ratio:16/9}
+.media-stack img{max-height:85svh;object-fit:contain}
+.media-stack figcaption{margin-top:8px;color:#565656;font-size:.88rem;font-weight:600}
+.media-stack figcaption span{display:block;font-weight:400;color:#696969;font-size:.8rem}
+.model,.missing{position:relative;aspect-ratio:16/10;overflow:hidden}
+.model img,.board-view{position:absolute;inset:0;height:100%;width:100%}
+.missing{display:grid;place-items:center;color:#595959}
+.project-copy{position:sticky;top:110px;line-height:1.55}
+.project-copy h3,.report .project-copy h2{margin:22px 0 8px;letter-spacing:-.02em;font-size:1.1rem;color:var(--ink)}
+.report .project-copy h2{margin-top:0}
+.project-copy p{font-size:clamp(1rem,1.42vw,1.25rem)}
+.report p{font-size:1rem}
+.project-copy ul{padding-left:1.22em;margin:0 0 22px}
+.project-copy li+li{margin-top:6px}
+.project-copy .button{display:inline-block;text-decoration:none;font-size:.92rem}
+.project-copy .chips{display:flex;gap:7px;flex-wrap:wrap;list-style:none;padding:0}
+.chips li,.chips li+li{margin:0;border-radius:24px;background:#efefef;color:#303030;padding:5px 11px;font-size:.83rem}
+.project-copy .project-note{margin-top:10px;font-size:.91rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border-radius:20px;padding:12px 12px 22px;text-decoration:none}
+.card img,.card .missing{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#f6f6f6}
+.card .missing{display:grid}
+.card h2{font-size:1.2rem;margin:17px 6px 7px;letter-spacing:-.03em;line-height:1.2}
+.card p{margin:0 6px;font-size:.92rem;line-height:1.5;color:var(--body)}
+.card:hover h2,.back:hover{text-decoration:underline}
+
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .project-grid,.cards{grid-template-columns:minmax(0,1fr);gap:26px}
+ .project-copy{position:static}
+ .media-stack{gap:20px}
+ .report,.catalog{padding-top:90px}
+}
+
+#projects .bag-video{background:white}
+.bag-video video{
+ width:min(100%,1160px,calc(118svh - 145px));aspect-ratio:16/9;display:block;
+ border-radius:clamp(12px,1.5vw,24px);box-shadow:0 14px 44px #0001;
+}
+.bag-video h2{white-space:nowrap}
+#projects #bagalong .media-stack{width:min(100%,480px);justify-self:center;gap:18px}
+#projects #bagalong img{max-height:52svh;background:none}
+@media(min-width:761px){
+ #projects #bagalong .project-grid{grid-template-columns:minmax(0,46fr) minmax(0,54fr);max-width:1100px;margin:auto}
+}
+@media(orientation:portrait){
+ #projects .bag-video{--top:clamp(110px,25svh,260px)}
+ .bag-video video{width:100%}
+}
+@media(max-width:760px){
+ #projects #bagalong .media-stack{width:90%}
+}
+
+
+#projects .model{background:transparent;border-radius:0;cursor:grab}
+#projects .model:active{cursor:grabbing}
+#projects .model::before,#projects .model::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+ width:clamp(22px,3vw,42px);aspect-ratio:1;border:solid #242424;
+}
+#projects .model::before{top:0;left:0;border-width:2px 0 0 2px}
+#projects .model::after{right:0;bottom:0;border-width:0 2px 2px 0}
+.media-stack img[src="/bagalong/team.jpg"]{aspect-ratio:3/4}
+
+
+
+#projects > .contact-info{padding-bottom:clamp(32px,5vw,70px)}
+#projects > .catalog{padding-top:24px;scroll-margin-top:86px}
+.media-stack .prototype-film{width:min(100%,35svh);justify-self:center}.media-stack .prototype-film video{aspect-ratio:9/16}
+.original-report p+p{margin-top:1em}
+.original-report summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.original-report details{padding:14px 0;border-block:1px solid var(--line)}

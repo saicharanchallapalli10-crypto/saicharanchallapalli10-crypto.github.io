@@ -890,7 +890,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-title {
   margin: 0;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
   font-weight: 300;
   letter-spacing: -0.06em;
   line-height: 0.96;
@@ -1701,3 +1701,4 @@ button:focus-visible {
     transition: none !important;
   }
 }
+.project-detail-view > .detail-title { margin: 0 0 1rem; line-height: 1.15; }

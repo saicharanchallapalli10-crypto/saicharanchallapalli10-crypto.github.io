@@ -1,0 +1,17 @@
+
+import ResumeSection from '../resume/section'
+import {projects} from './catalog'
+
+export default function ProjectsEnd({embedded=false}:{embedded?:boolean}){
+  const Heading=embedded?'h2':'h1'
+  return <><div className="catalog" id="all-projects">
+    <Heading>Projects</Heading>
+    <div className="cards">{projects.map(p=>
+      <a className="glass card" key={p.slug} href={p.href}>
+        {p.previewImage?<img src={p.previewImage} alt=""/>:<div className="missing">&lt;TODO&gt; Board image</div>}
+        <h2>{p.name}</h2><p>{p.summary}</p><span className="dates">{p.dateRange.replace(" - "," – ")}</span>
+      </a>)}</div>
+  </div>
+
+  <ResumeSection embedded/></>
+}

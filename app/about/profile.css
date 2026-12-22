@@ -1,0 +1,15 @@
+#about.profile{
+  max-width:1050px;margin:auto;min-height:0;padding:clamp(56px,7vw,105px) 5%;
+  grid-template-columns:minmax(180px,32%) 1fr;gap:clamp(30px,5vw,72px);
+  border-top:1px solid var(--line);scroll-margin-top:88px;background:white
+}
+.profile img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:24px;padding:5px}
+.profile :is(h1,h2){font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 18px}
+.profile p{font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.65}
+.profile p+p{margin-top:14px}
+.about-page{min-height:100svh;display:grid;align-items:center;padding-top:90px}
+.about-page #about.profile{border:0}
+@media(max-width:700px){
+  #about.profile{grid-template-columns:1fr;gap:26px;padding-inline:7%}
+  .profile img{width:min(58vw,220px);justify-self:center}
+}

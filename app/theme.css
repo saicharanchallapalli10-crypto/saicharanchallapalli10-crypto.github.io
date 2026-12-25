@@ -125,5 +125,6 @@ object{display:block;width:100%;height:75vh;border-radius:14px}
  .bar.glass{backdrop-filter:blur(10px);background:#ffffffe8}
 }
 @media(max-width:900px){
- .bag-video{--intro-hold:550}
+ .bag-video{--intro-hold:1200}
+ .bag-video.running h2{transition-timing-function:cubic-bezier(.36,.06,.22,1)}
 }

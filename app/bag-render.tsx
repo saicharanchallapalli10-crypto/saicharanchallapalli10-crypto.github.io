@@ -18,7 +18,12 @@ export default function BagRender(){
       // Keep the compact layout through the exit fade.
       if(visible && !section.classList.contains('running')){
         section.classList.add('running')
-        if(active)introEndsAt=performance.now()+2450+Number(getComputedStyle(section).getPropertyValue('--intro-hold'))
+        if(active){
+          const hold=Number(getComputedStyle(section).getPropertyValue('--intro-hold'))
+          introEndsAt=performance.now()+2450+hold
+          // Buffer during the mobile title hold instead of waiting for the fade to finish.
+          if(hold && player.preload==='none')player.preload='auto'
+        }
       }
       if(!active){
         player.pause()

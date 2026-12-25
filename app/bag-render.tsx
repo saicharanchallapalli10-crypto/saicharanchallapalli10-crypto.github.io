@@ -18,7 +18,7 @@ export default function BagRender(){
       // Keep the compact layout through the exit fade.
       if(visible && !section.classList.contains('running')){
         section.classList.add('running')
-        if(active)introEndsAt=performance.now()+2450
+        if(active)introEndsAt=performance.now()+2450+Number(getComputedStyle(section).getPropertyValue('--intro-hold'))
       }
       if(!active){
         player.pause()
@@ -35,12 +35,14 @@ export default function BagRender(){
         introEndsAt=0
         if(player.currentTime>0)player.currentTime=0
       }
-      const next=entry.intersectionRatio>=0.5
+      const available=Math.min(entry.boundingClientRect.height,entry.rootBounds?.height??innerHeight)
+      const threshold=innerWidth<=900 ? .68 : .5
+      const next=entry.isIntersecting && entry.intersectionRect.height>=available*threshold
       if(next!==visible){
         visible=next
         sync()
       }
-    },{threshold:[0,0.5]})
+    },{threshold:Array.from({length:51},(_,i)=>i/50)})
     observer.observe(section)
     motion.addEventListener('change',sync)
     return ()=>{

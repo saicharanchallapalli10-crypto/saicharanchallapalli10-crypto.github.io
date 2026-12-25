@@ -85,9 +85,7 @@ export default function Transition({launch=false}:{launch?:boolean}){
         return ()=>{observer.disconnect();setRunning(false)}
       }
     })
-    const resize=new ResizeObserver(()=>ScrollTrigger.refresh())
-    resize.observe(root.parentElement!)
-    return ()=>{resize.disconnect();media.revert()}
+    return ()=>media.revert()
   },[launch])
   return <section ref={ref} className={'divider '+(launch?'launch':'bench')+(running?' live':'')}>
     <div className="divider-inner">

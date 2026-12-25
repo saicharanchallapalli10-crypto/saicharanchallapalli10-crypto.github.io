@@ -76,7 +76,7 @@ function Object3D({src,onReady}:{src:string,onReady:()=>void}){
     }
     function sync(){
       stop()
-      if(!visible || motion.matches || target.matches(':hover'))return
+      if(!visible || motion.matches || (matchMedia('(hover:hover)').matches && target.matches(':hover')))return
       target.classList.add('hint')
       const start=performance.now()
       function tick(now:number){

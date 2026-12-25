@@ -1,5 +1,5 @@
 'use client'
-import {Component,type ReactNode,useEffect,useRef} from 'react'
+import {Component,type ReactNode,useEffect,useRef,useState} from 'react'
 import dynamic from 'next/dynamic'
 
 const Board = dynamic(()=>import('./board'),{ssr:false})
@@ -13,10 +13,22 @@ class ModelFallback extends Component<{children:ReactNode,poster:string,name:str
 }
 
 export function Model({src,poster,name}:{src:string,poster:string,name:string}){
-  return <div className="model" aria-label={name+' 3D model'}>
-    <ModelFallback poster={poster} name={name}>
+  const box=useRef<HTMLDivElement>(null)
+  const [near,setNear]=useState(false)
+  useEffect(()=>{
+    // Warm up each WebGL viewer shortly before it scrolls into view.
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return
+      setNear(true)
+      observer.disconnect()
+    },{rootMargin:'1200px 0px'})
+    observer.observe(box.current!)
+    return ()=>observer.disconnect()
+  },[])
+  return <div ref={box} className="model" aria-label={name+' 3D model'}>
+    {near && <ModelFallback poster={poster} name={name}>
       <Board src={src} poster={poster} name={name}/>
-    </ModelFallback>
+    </ModelFallback>}
   </div>
 }
 

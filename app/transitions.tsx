@@ -1,7 +1,5 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
-import gsap from 'gsap'
-import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import './transitions.css'
 
 function Rocket(){
@@ -70,22 +68,30 @@ export default function Transition({launch=false}:{launch?:boolean}){
   const ref=useRef<HTMLElement>(null)
   const [running,setRunning]=useState(false)
   useEffect(()=>{
-    gsap.registerPlugin(ScrollTrigger)
     const root=ref.current!
-    const media=gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)',()=>{
-      const trigger={trigger:root,start:'top 65%',end:'bottom 35%',scrub:.45}
-      if(launch){
-        gsap.fromTo(root.querySelector('.rocket'),{y:300},{y:-230,ease:'none',scrollTrigger:trigger})
-        gsap.to(root.querySelectorAll('.particle'),{opacity:0,y:32,stagger:.025,repeat:-1,duration:.65,scrollTrigger:{trigger:root,toggleActions:'play pause resume pause'}})
-      }else{
-        gsap.from(root.querySelectorAll('.spectrum,.meter'),{opacity:0,y:55,stagger:.14,scrollTrigger:{trigger:root,start:'top 80%',end:'top 30%',scrub:.45}})
-        const observer=new IntersectionObserver(([entry])=>setRunning(entry.isIntersecting))
-        observer.observe(root)
-        return ()=>{observer.disconnect();setRunning(false)}
-      }
-    })
-    return ()=>media.revert()
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    const mobile=matchMedia('(max-width:900px), (any-pointer:coarse)')
+    let dispose=()=>{}
+    function sync(){
+      dispose()
+      if(reduced.matches)return
+      const observer=new IntersectionObserver(([entry])=>setRunning(entry.isIntersecting))
+      observer.observe(root)
+      let cancelled=false
+      let stop=()=>{}
+      if(!mobile.matches)import('./desktop-motion').then(({desktopDivider})=>{
+        if(!cancelled)stop=desktopDivider(root,launch)
+      })
+      dispose=()=>{cancelled=true;observer.disconnect();stop();setRunning(false)}
+    }
+    sync()
+    reduced.addEventListener('change',sync)
+    mobile.addEventListener('change',sync)
+    return ()=>{
+      dispose()
+      reduced.removeEventListener('change',sync)
+      mobile.removeEventListener('change',sync)
+    }
   },[launch])
   return <section ref={ref} className={'divider '+(launch?'launch':'bench')+(running?' live':'')}>
     <div className="divider-inner">

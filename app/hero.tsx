@@ -24,13 +24,13 @@ const top = [
  'M1124 0V130L970 284V450'
 ]
 const mobile = [
- ...lanes.map(x=>'M'+(85+x*.72)+' 0V206l32 32V420'),
- ...lanes.map(x=>'M'+(315+x*.72)+' 0V206l-32 32V420'),
+ ...lanes.slice(0,3).map(x=>'M'+(85+x*.72)+' 0V206l32 32V420'),
+ ...lanes.slice(1).map(x=>'M'+(315+x*.72)+' 0V206l-32 32V420'),
  'M166 0V195l20 20V420', 'M234 0V195l-20 20V420', 'M194 0V145l12 12H218'
 ]
 
 function Trace({d,i}:{d:string,i:number}){
-  return <g className="route" style={{'--lag':(i%5)*60+'ms',animationDelay:'var(--lag)'} as React.CSSProperties}>
+  return <g className="route" style={{'--lag':(i%5)*40+'ms',animationDelay:'var(--lag)'} as React.CSSProperties}>
     <path d={d} pathLength="100" className="wire"/>
     <path d={d} pathLength="100" className="spark"/>
     <path d={d} className="sensor"/>
@@ -146,12 +146,12 @@ export default function Hero(){
           {['SaiCharan','Challapalli'].map((word,w)=>
             <span key={word} aria-hidden="true" className="word">
               {Array.from(word,(letter,i)=>
-                <span className="letter" key={i} style={{animationDelay:(2600+(w*9+i)*42)+'ms'}}>{letter}</span>)}
+                <span className="letter" key={i} style={{animationDelay:((w*9+i)*9)+'ms'}}>{letter}</span>)}
             </span>)}
         </h1>
         <p>Electrical Engineering <span>·</span> Northeastern University</p>
         <div className="quick">{links.map(([label,url,d])=>
-          <Link key={label} href={url}>
+          <Link prefetch={false} key={label} href={url}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth={label==='LinkedIn'?3:1.8} strokeLinejoin="round" strokeLinecap="round"><path d={d}/></svg>
             {label}
           </Link>)}</div>
@@ -160,7 +160,3 @@ export default function Hero(){
     <a className="explore" href="#about">About me <span aria-hidden="true">↓</span></a>
   </div></section>
 }
-
-
-
-

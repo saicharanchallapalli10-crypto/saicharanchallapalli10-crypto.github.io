@@ -1,3 +1,4 @@
+import PhotoImage from '../photo'
 import {Canvas,useThree} from '@react-three/fiber'
 import {OrbitControls,useGLTF} from '@react-three/drei'
 import {Suspense,useLayoutEffect,useMemo,useState} from 'react'
@@ -13,8 +14,8 @@ function Object3D({src,onReady}:{src:string,onReady:()=>void}){
     function unlit(m:MeshStandardMaterial,mesh:Mesh){
       // Separate the raised XIAO parts and encoder shaft by local CAD height (metres).
       const bounds=mesh.geometry.boundingBox
-      const xiao=src.endsWith('/powersense.glb')
-      const encoder=src.endsWith('/audiosense.glb')
+      const xiao=/\/powersense(-mobile)?\.glb$/.test(src)
+      const encoder=/\/audiosense(-mobile)?\.glb$/.test(src)
       const raised=bounds && ((xiao && bounds.max.y>.00121) ||
         (encoder && bounds.min.z<-.00681))
       const palette=raised?accents:materials
@@ -111,6 +112,13 @@ function Object3D({src,onReady}:{src:string,onReady:()=>void}){
 }
 
 export default function Board({src,poster,name}:{src:string,poster:string,name:string}){
+  const container=useRef<HTMLDivElement>(null)
+  const [visible,setVisible]=useState(false)
+  useLayoutEffect(()=>{
+    const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting))
+    observer.observe(container.current!)
+    return ()=>observer.disconnect()
+  },[])
   const [loaded,setLoaded]=useState(false)
   const controls=useRef<React.ComponentRef<typeof OrbitControls>>(null)
   const view=useRef<{camera:PerspectiveCamera,draw:()=>void}|null>(null)
@@ -122,14 +130,14 @@ export default function Board({src,poster,name}:{src:string,poster:string,name:s
     camera.updateProjectionMatrix()
     draw()
   }
-  return <div onTouchMove={e=>{
+  return <div ref={container} onTouchMove={e=>{
     if(e.touches.length!==2)return
     const [a,b]=[e.touches[0],e.touches[1]]
     const distance=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
     if(pinch.current)zoom(distance/pinch.current)
     pinch.current=distance
   }} onTouchEnd={()=>pinch.current=0} onTouchCancel={()=>pinch.current=0} className="board-view" data-loaded={loaded}>
-    <Canvas gl={{alpha:true}} frameloop="demand" dpr={[1,1.5]} camera={{position:[.5,-.8,3],fov:40,near:.2,far:12}} onCreated={({camera,invalidate})=>{view.current={camera:camera as PerspectiveCamera,draw:invalidate}}} fallback={<img src={poster} alt={name}/>}>
+    <Canvas gl={{alpha:true}} frameloop={visible?"demand":"never"} dpr={[1,1.5]} camera={{position:[.5,-.8,3],fov:40,near:.2,far:12}} onCreated={({camera,invalidate})=>{view.current={camera:camera as PerspectiveCamera,draw:invalidate}}} fallback={<PhotoImage src={poster} alt={name}/>}>
       <OrbitControls ref={controls} enableDamping={false} makeDefault enableZoom={false} enablePan={false}/>
       <Suspense fallback={null}><Object3D src={src} onReady={()=>setLoaded(true)}/></Suspense>
     </Canvas>

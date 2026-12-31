@@ -1,3 +1,4 @@
+import PhotoImage from '../photo'
 import ContactInfo from '../contact-info'
 
 import ResumeSection from '../resume/section'
@@ -9,7 +10,7 @@ export default function ProjectsEnd({embedded=false}:{embedded?:boolean}){
     <Heading>Projects</Heading>
     <div className="cards">{projects.map(p=>
       <a className="glass card" key={p.slug} href={p.href}>
-        {p.previewImage?<img src={p.previewImage} alt=""/>:<div className="missing">&lt;TODO&gt; Board image</div>}
+        {p.previewImage?<PhotoImage sizes="(max-width:760px) 90vw, (max-width:1050px) 45vw, 30vw" src={p.previewImage} alt=""/>:<div className="missing">&lt;TODO&gt; Board image</div>}
         <h2>{p.name}</h2><p>{p.summary}</p><span className="dates">{p.dateRange.replace(" - "," – ")}</span>
       </a>)}</div>
   </div>

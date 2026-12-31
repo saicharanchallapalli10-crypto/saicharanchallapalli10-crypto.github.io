@@ -3,6 +3,7 @@ import {useEffect} from 'react'
 
 export default function Pulses(){
   useEffect(()=>{
+    try{sessionStorage.setItem('hero-seen','1')}catch{}
     const enabled = matchMedia('(prefers-reduced-motion:no-preference)')
     const running = new Map<Element,Animation>()
     const held = new Set<Element>()
@@ -53,11 +54,12 @@ export default function Pulses(){
     home?.addEventListener('pointerdown',move,{passive:true})
     home?.addEventListener('pointerup',leave)
     home?.addEventListener('pointercancel',leave)
-    home?.addEventListener('pointermove',move)
+    home?.addEventListener('pointermove',move,{passive:true})
     home?.addEventListener('pointerleave',leave)
-    window.addEventListener('scroll',leave)
+    window.addEventListener('scroll',leave,{passive:true})
     enabled.addEventListener('change',reset)
     return ()=>{
+      document.documentElement.dataset.heroSeen='true'
       reset()
       home?.removeEventListener('pointerdown',move)
       home?.removeEventListener('pointerup',leave)

@@ -1,9 +1,10 @@
+import PhotoImage from '../photo'
 import type {Project} from './catalog'
 import Back from './back'
 import {Film,Model} from './media'
 
 function Photo({src,caption}:{src:string,caption:string}){
-  return <figure><img src={src.replace(/^\.\//,'/')} alt={caption} loading="lazy"/>
+  return <figure><PhotoImage src={src} alt={caption}/>
     <figcaption>{caption}</figcaption></figure>
 }
 

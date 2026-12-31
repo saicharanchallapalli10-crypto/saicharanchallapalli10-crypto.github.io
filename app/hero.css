@@ -50,11 +50,10 @@
  .hero-scene{padding-block:max(205px,27vw)}
 }
 @media(prefers-reduced-motion:no-preference){
- .wire{stroke-dasharray:100;animation:draw 1.35s ease-out backwards;animation-delay:inherit}
- .part{animation:place .45s .94s backwards}
- .spark{animation:flow 1.08s linear backwards;animation-delay:calc(1.57s + var(--lag));filter:drop-shadow(0 0 4px #545454)}
- .package{animation:light .56s 2.4s backwards}
- .identity,#home .explore{animation:appear .42s 2.52s backwards}
+ .wire{stroke-dasharray:100;animation:draw .62s ease-out backwards;animation-delay:inherit}
+ .part{animation:place .28s .18s backwards}
+ .spark{animation:flow .62s linear backwards;animation-delay:calc( .4s + var(--lag));filter:drop-shadow(0 0 4px #545454)}
+ .identity,#home .explore{animation:appear .26s backwards}
  .identity:focus-within,.explore:focus{animation:none}
 }
 @media(hover:hover) and (pointer:fine) and (min-width:901px){
@@ -64,18 +63,17 @@
 @keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes flow{from{stroke-dashoffset:9}to{stroke-dashoffset:-101}}
 @keyframes place{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
-@keyframes light{from{box-shadow:none;border-color:#dddddd}}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #name{display:flex;justify-content:center;flex-wrap:wrap;column-gap:.24em}
 .word{white-space:nowrap}
 .letter{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
- .letter{animation:energize .46s ease-out backwards}
+ .letter{animation:energize .25s ease-out backwards}
 }
 @keyframes energize{
- 0%{opacity:0;transform:translateY(.08em)}
- 35%{opacity:1;transform:translateY(-.18em);color:#000000;text-shadow:0 0 .26em #aaaaaa}
- 68%{transform:translateY(.035em);color:#1a1a1a}
+ 0%{transform:translateY(.08em)}
+ 35%{opacity:1;transform:translateY(-.18em)}
+ 68%{transform:translateY(.035em)}
  100%{transform:translateY(0)}
 }
 
@@ -87,7 +85,7 @@
 @media(prefers-reduced-motion:no-preference){
  .intro-profile .explore:not(:focus):not(:hover){animation:breathe 2.4s ease-in-out infinite}
  #home .explore:not(:focus):not(:hover){
-   animation:appear .42s 2.52s backwards, breathe 2.4s 3.1s ease-in-out infinite;
+   animation:appear .26s backwards, breathe 2.4s .3s ease-in-out infinite;
  }
 }
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.78}}
@@ -102,3 +100,10 @@
  .sensor{stroke-width:22}
  .spark{filter:none}
 }
+
+[data-hero-seen] #home :is(.wire,.part,.identity,.letter),
+[data-hero-seen] #home .hero-scene:not(.returning) .spark{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-hero-seen] #home .explore:not(:focus):not(:hover){animation:breathe 2.4s ease-in-out infinite}
+}
+@media(max-width:900px),(any-pointer:coarse){.spark{filter:none}}

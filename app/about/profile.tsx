@@ -1,9 +1,10 @@
+import PhotoImage from '../photo'
 import './profile.css'
 
 export default function Profile({standalone=false}:{standalone?:boolean}){
   const Heading=standalone?'h1':'h2'
   return <section id="about" className={standalone?'profile':'profile intro-profile'} aria-labelledby="about-title">
-    <img className="glass" src="/images/Headshot.jpg" alt="SaiCharan Challapalli" loading="lazy"/>
+    <PhotoImage sizes="(max-width:700px) 52vw, 320px" className="glass" src="/images/Headshot.jpg" alt="SaiCharan Challapalli"/>
     <div>
       <Heading id="about-title">About me</Heading>
       <p>I’m SaiCharan Challapalli, a second-year electrical engineering student at Northeastern University. I’m interested in how electronics are designed and manufactured.</p>

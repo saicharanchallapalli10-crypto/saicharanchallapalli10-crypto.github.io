@@ -10,6 +10,7 @@ import ProjectGrid from './projects/project-grid'
 export default function Home(){
   return <main>
     <Hero/>
+    <Profile/>
     <div id="projects">
       <BagRender/>
       <ProjectGrid project={getProject('bagalong')!}/>
@@ -19,7 +20,6 @@ export default function Home(){
       <Transition/>
       <ProjectGrid project={getProject('power-meter')!}/>
       <ProjectGrid project={getProject('audio-analyzer')!}/>
-      <Profile/>
 
       <ProjectsEnd embedded/>
     </div>

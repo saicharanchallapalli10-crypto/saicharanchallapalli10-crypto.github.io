@@ -17,9 +17,10 @@ export default function Navigation(){
     const grid=document.querySelector('#all-projects')
     const resume=document.querySelector('.inline-resume')
     if(!grid || !resume)return
+    const projects=document.getElementById('projects')??grid
     const motion=matchMedia('(prefers-reduced-motion: no-preference)')
     const sections=document.querySelectorAll<HTMLElement>(
-      '#projects > section, #all-projects, #all-projects + .contact-info, .inline-resume'
+      '.intro-profile, #projects > section, #all-projects, #all-projects + .contact-info, .inline-resume'
     )
     let frame=0
     function update(){
@@ -34,7 +35,7 @@ export default function Navigation(){
         return motion.matches && t<1 ? String(t*t*(3-2*t)) : ''
       })
       const line=window.innerHeight*.55
-      setVisibleTab(resume!.getBoundingClientRect().top<=line?3:grid!.getBoundingClientRect().top<=line?2:about && about.getBoundingClientRect().top<=line?1:0)
+      setVisibleTab(resume!.getBoundingClientRect().top<=line?3:projects.getBoundingClientRect().top<=line?2:about && about.getBoundingClientRect().top<=line?1:0)
       sections.forEach((section,i)=>{
         if(section.style.opacity!==opacity[i])section.style.opacity=opacity[i]
       })

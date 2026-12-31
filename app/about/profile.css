@@ -13,4 +13,9 @@
   #about.profile{grid-template-columns:1fr;gap:26px;padding-inline:7%}
   .profile img{width:min(58vw,220px);justify-self:center}
 }
-#projects > #about.profile{background:transparent}
+#about.intro-profile{min-height:calc(100svh - 88px);align-content:center}
+.intro-profile .explore{position:static;grid-column:1/-1;justify-self:center}
+@media(max-width:700px){
+  #about.intro-profile{padding-block:28px;gap:20px}
+  .intro-profile img{width:min(52vw,23svh,210px)}
+}

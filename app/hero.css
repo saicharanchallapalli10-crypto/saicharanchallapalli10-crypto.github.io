@@ -54,7 +54,7 @@
  .part{animation:place .45s .94s backwards}
  .spark{animation:flow 1.08s linear backwards;animation-delay:calc(1.57s + var(--lag));filter:drop-shadow(0 0 4px #545454)}
  .package{animation:light .56s 2.4s backwards}
- .identity,.explore{animation:appear .42s 2.52s backwards}
+ .identity,#home .explore{animation:appear .42s 2.52s backwards}
  .identity:focus-within,.explore:focus{animation:none}
 }
 @media(hover:hover) and (pointer:fine) and (min-width:901px){
@@ -83,20 +83,21 @@
 .returning .spark{animation-delay:var(--lag)}
 
 
-#home .explore{font-size:clamp(19px,1.85vw,28px);letter-spacing:-.03em}
+.explore{font-size:clamp(19px,1.85vw,28px);letter-spacing:-.03em}
 @media(prefers-reduced-motion:no-preference){
+ .intro-profile .explore:not(:focus):not(:hover){animation:breathe 2.4s ease-in-out infinite}
  #home .explore:not(:focus):not(:hover){
    animation:appear .42s 2.52s backwards, breathe 2.4s 3.1s ease-in-out infinite;
  }
 }
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.78}}
 
-#home .explore{padding:4px 18px;box-shadow:0 4px 22px #0001;border:1px solid #0002}
+.explore{padding:4px 18px;box-shadow:0 4px 22px #0001;border:1px solid #0002}
 @media(prefers-reduced-motion:no-preference){
- #home .explore span{animation:cue-nudge 2.4s ease-in-out infinite}
+ .explore span{animation:cue-nudge 2.4s ease-in-out infinite}
  @keyframes cue-nudge{50%{transform:translateY(4px)}}
 }
-#home .explore{background:#000;color:#fff}
+.explore{background:#000;color:#fff}
 @media(pointer:coarse){
  .sensor{stroke-width:22}
  .spark{filter:none}

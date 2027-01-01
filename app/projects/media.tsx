@@ -38,7 +38,7 @@ export function Model({src,poster,name}:{src:string,poster:string,name:string}){
 
 export function Film({render=false,detail}:{render?:boolean,detail:boolean}){
   const ref=useFilm(render?'bagalong':'drive')
-  const title=render?'Render':'Video of Prototype'
+  const title=render?'Full Render video':'Video of Prototype'
   return <figure className={render?undefined:'prototype-film'}>
     <video ref={ref} controls playsInline muted={!detail||render} preload="metadata" aria-label={title}/>
     <figcaption>{title}{render && <span>Render produced by BagAlong Mechanical Team</span>}</figcaption>

@@ -10,8 +10,10 @@ export function desktopMotion(sections:HTMLElement[]){
     for(const section of sections){
       // ScrollTrigger caches section bounds between refreshes.
       const fade=(self:ScrollTrigger)=>{
-        const edge=Math.min(self.progress,1-self.progress)*(self.end-self.start)
-        const t=Math.min(1,Math.max(0,(edge/window.innerHeight-.1)/.56))
+        const distance=self.end-self.start
+        const edge=Math.min(self.progress,1-self.progress)*distance
+        const span=Math.min(window.innerHeight,distance-window.innerHeight)
+        const t=Math.min(1,Math.max(0,(edge/span-.22)/.5))
         section.style.opacity=t<1?String(t*t*(3-2*t)):''
       }
       ScrollTrigger.create({trigger:section,start:'top bottom',end:'bottom top',onUpdate:fade,onRefresh:fade})
@@ -26,7 +28,11 @@ export function desktopMotion(sections:HTMLElement[]){
     if(home && scene){
       let replayReady = false
       gsap.to(scene,{
-        yPercent:32, scale:0.94, opacity:0, ease:'sine.inOut',
+        opacity:0,ease:'sine.inOut',
+        scrollTrigger:{trigger:home,start:'top top',end:'bottom 28%',scrub:.25}
+      })
+      gsap.to(scene,{
+        yPercent:32, scale:0.94, ease:'sine.inOut',
         scrollTrigger:{
           trigger:home, start:'top top', end:'bottom top', scrub:0.85,
           onUpdate:({progress,direction})=>{
@@ -46,15 +52,9 @@ export function desktopMotion(sections:HTMLElement[]){
   return ()=>context.revert()
 }
 
-export function desktopDivider(root:HTMLElement,launch:boolean){
+export function desktopDivider(root:HTMLElement){
   const ctx=gsap.context(()=>{
-      const trigger={trigger:root,start:'top 65%',end:'bottom 35%',scrub:.45}
-      if(launch){
-        gsap.fromTo(root.querySelector('.rocket'),{y:300},{y:-230,ease:'none',scrollTrigger:trigger})
-        gsap.to(root.querySelectorAll('.particle'),{opacity:0,y:32,stagger:.025,repeat:-1,duration:.65,scrollTrigger:{trigger:root,toggleActions:'play pause resume pause'}})
-      }else{
-        gsap.from(root.querySelectorAll('.spectrum,.meter'),{opacity:0,y:55,stagger:.14,scrollTrigger:{trigger:root,start:'top 80%',end:'top 30%',scrub:.45}})
-      }
+    gsap.from(root.querySelectorAll('.spectrum,.meter'),{opacity:0,y:55,stagger:.14,scrollTrigger:{trigger:root,start:'top 80%',end:'top 30%',scrub:.45}})
   })
   return ()=>ctx.revert()
 }

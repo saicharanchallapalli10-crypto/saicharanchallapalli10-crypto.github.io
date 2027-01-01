@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import {followScroll} from './follow-scroll'
 import './transitions.css'
 
 function Rocket(){
@@ -8,6 +9,10 @@ function Rocket(){
       <ellipse cx="240" cy="210" rx="217" ry="86" transform="rotate(-28 240 210)"/>
       <circle cx="240" cy="210" r="151" strokeDasharray="2 7"/>
       <path d="M40 210H440M240 16V404" strokeDasharray="5 8"/>
+    </g>
+    <g className="tracking-dot">
+      <circle cx="391" cy="210" r="10" fill="#f8f7f3" stroke="#aaa"/>
+      <circle cx="391" cy="210" r="4" fill="#161616"/>
     </g>
     <g className="rocket">
       <path fill="#ddd" d="M226 267L240 389 254 267Z"/>
@@ -22,7 +27,7 @@ function Rocket(){
         <circle cx="240" cy="139" r="9"/>
         <path d="M240 191L236 246H244Z"/>
       </g>
-      {Array.from({length:19},(_,i)=><circle className="particle" key={i} cx={240+Math.sin(i*7)*(8+i*1.8)} cy={279+i*7} r={1+i%3} fill="#888"/>)}
+      {Array.from({length:19},(_,i)=><circle className="particle" style={{animationDelay:-i*.09+'s'}} key={i} cx={240+Math.sin(i*7)*(8+i*1.8)} cy={279+i*7} r={1+i%3} fill="#888"/>)}
     </g>
   </svg>
 }
@@ -79,8 +84,16 @@ export default function Transition({launch=false}:{launch?:boolean}){
       observer.observe(root)
       let cancelled=false
       let stop=()=>{}
-      if(!mobile.matches)import('./desktop-motion').then(({desktopDivider})=>{
-        if(!cancelled)stop=desktopDivider(root,launch)
+      if(launch){
+        const rocket=root.querySelector<SVGGElement>('.rocket')!
+        const dot=root.querySelector<SVGGElement>('.tracking-dot')!
+        const follow=followScroll(root,mobile.matches ? .64 : .46,mobile.matches ? 1.06 : 1.24,p=>{
+          rocket.style.transform='translateY('+(270-530*p)+'px)'
+          dot.style.transform='rotate('+(-210+360*p)+'deg)'
+        })
+        stop=()=>{follow();rocket.style.removeProperty('transform');dot.style.removeProperty('transform')}
+      }else if(!mobile.matches)import('./desktop-motion').then(({desktopDivider})=>{
+        if(!cancelled)stop=desktopDivider(root)
       })
       dispose=()=>{cancelled=true;observer.disconnect();stop();setRunning(false)}
     }

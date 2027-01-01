@@ -22,24 +22,24 @@ export default function Navigation(){
       dispose()
       if(reduced.matches)return
       if(mobile.matches){
-        const reveal=new IntersectionObserver(entries=>{
-          for(const entry of entries){
-            if(!entry.isIntersecting)continue
-            reveal.unobserve(entry.target)
-            entry.target.classList.remove('pending-reveal')
-            if(entry.boundingClientRect.top<0)continue
-            entry.target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
-              {duration:400,easing:'cubic-bezier(.2,.65,.3,1)'})
-          }
-        },{rootMargin:'0px 0px -'+Math.round(innerHeight*.1)+'px 0px'})
-        const below=sections.filter(section=>section.getBoundingClientRect().top>=innerHeight)
-        below.forEach(section=>{
-          section.classList.add('pending-reveal')
-          reveal.observe(section)
+        const home=document.getElementById('home')
+        const fading=home?[home,...sections]:sections
+        // Use the native scroll timeline when available, with a timed Safari fallback.
+        const native=CSS.supports('animation-timeline: view()') && CSS.supports('animation-range: entry-crossing 0% exit-crossing 100%')
+        const edge=Math.round(innerHeight*.32)
+        const reveal=native?null:new IntersectionObserver(entries=>{
+          for(const entry of entries)entry.target.classList.toggle('at-edge',!entry.isIntersecting)
+        },{rootMargin:'-'+edge+'px 0px'})
+        fading.forEach(section=>{
+          section.dataset.fade=native?'scroll':'timed'
+          reveal?.observe(section)
         })
         dispose=()=>{
-          reveal.disconnect()
-          below.forEach(section=>section.classList.remove('pending-reveal'))
+          reveal?.disconnect()
+          fading.forEach(section=>{
+            delete section.dataset.fade
+            section.classList.remove('at-edge')
+          })
         }
       }else{
         let cancelled=false

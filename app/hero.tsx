@@ -146,7 +146,7 @@ export default function Hero(){
           {['SaiCharan','Challapalli'].map((word,w)=>
             <span key={word} aria-hidden="true" className="word">
               {Array.from(word,(letter,i)=>
-                <span className="letter" key={i} style={{animationDelay:((w*9+i)*9)+'ms'}}>{letter}</span>)}
+                <span className="letter" key={i} style={{animationDelay:(210+(w*9+i)*21)+'ms'}}>{letter}</span>)}
             </span>)}
         </h1>
         <p>Electrical Engineering <span>·</span> Northeastern University</p>

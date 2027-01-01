@@ -21,9 +21,8 @@
  #projects .launch{min-height:85svh;overflow:clip}
  .launch .divider-inner{position:static;min-height:85svh}
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:900px), (prefers-reduced-motion:no-preference) and (any-pointer:coarse){
- .launch.live .rocket{animation:lift-off 1.1s cubic-bezier(.2,.65,.3,1) both}
+ .tracking-dot{transform-origin:240px 210px}
+@media(prefers-reduced-motion:no-preference){
  .launch.live .particle{animation:exhaust .7s infinite}
 }
-@keyframes lift-off{from{transform:translateY(90px)}to{transform:translateY(-24px)}}
 @keyframes exhaust{to{opacity:0;transform:translateY(25px)}}

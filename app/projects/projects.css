@@ -16,7 +16,8 @@
 .media-stack video{aspect-ratio:16/9}
 .media-stack img{max-height:85svh;object-fit:contain}
 .media-stack figcaption{margin-top:8px;color:#565656;font-size:.88rem;font-weight:600}
-.media-stack figcaption span{display:block;font-weight:400;color:#696969;font-size:.8rem}
+.media-stack figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.media-stack figcaption span{font-weight:400;color:#696969;font-size:.8rem}
 .model,.missing{position:relative;aspect-ratio:16/10;overflow:hidden}
 .model img,.board-view{position:absolute;inset:0;height:100%;width:100%}
 .missing{display:grid;place-items:center;color:#595959}
@@ -32,7 +33,14 @@
 .chips li,.chips li+li{margin:0;border-radius:24px;background:#efefef;color:#303030;padding:5px 11px;font-size:.83rem}
 .project-copy .project-note{margin-top:10px;font-size:.91rem}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.card{border-radius:20px;padding:12px 12px 22px;text-decoration:none}
+.card{display:flex;flex-direction:column;border-radius:20px;padding:12px 12px 22px;text-decoration:none}
+.card .dates{margin-bottom:18px}
+.card-action{margin:auto 6px 0;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;border-radius:24px;padding:10px 17px;background:var(--ink);color:white;font-size:.88rem;font-weight:700}
+.card-action span{font-size:1.1rem;line-height:1}
+@media(prefers-reduced-motion:no-preference){
+ .card-action span{transition:transform .24s ease}
+ .card:is(:hover,:focus-visible) .card-action span{transform:translateX(4px)}
+}
 .card img,.card .missing{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#f6f6f6}
 .card .missing{display:grid}
 .card h2{font-size:1.2rem;margin:17px 6px 7px;letter-spacing:-.03em;line-height:1.2}

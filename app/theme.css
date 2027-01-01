@@ -55,21 +55,20 @@ object{display:block;width:100%;height:75vh;border-radius:14px}
    transform:translateY(calc(50svh - var(--top) - var(--title)/2)) scale(clamp(1.8,tan(atan2(16vw,var(--title))),5))
  }
  .bag-video:not(.running) p,.bag-video:not(.running) video{opacity:0}
- .bag-video{--hold:150ms}
  .bag-video.running h2{transition:transform 2.4s .3s cubic-bezier(.22,.65,.24,1)}
- .bag-video.running p{transition:opacity 1s calc(1.35s + var(--hold))}
- .bag-video.running video{transition:opacity 1.1s calc(1.4s + var(--hold))}
+ .bag-video.running p{transition:opacity .4s 2.7s ease-out}
+ .bag-video.running video{transition:opacity .44s 2.78s ease-out}
 }
 .bag-scroll{margin-top:clamp(14px,3svh,28px);color:var(--ink);opacity:.65;flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){
  .bag-video .bag-scroll{opacity:0}
- .bag-video.running .bag-scroll{animation:scroll-cue 2.8s calc(2.5s + var(--hold)) ease-in-out infinite}
+ .bag-video.running .bag-scroll{animation:scroll-cue 2.8s 3.22s ease-in-out infinite}
 }
 @keyframes scroll-cue{0%,100%{opacity:.48}50%{opacity:.75}}
 .render-credit{font-size:.82rem;color:#666;margin-top:10px;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference){
  .bag-video:not(.running) .render-credit{opacity:0}
- .bag-video.running .render-credit{transition:opacity 1.1s calc(1.4s + var(--hold))}
+ .bag-video.running .render-credit{transition:opacity .44s 2.78s ease-out}
 }
 
 
@@ -129,14 +128,24 @@ object{display:block;width:100%;height:75vh;border-radius:14px}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:900px), (prefers-reduced-motion:no-preference) and (any-pointer:coarse){
  html{scroll-behavior:smooth}
- .pending-reveal:not(:focus-within){opacity:0}
+ [data-fade="scroll"]{
+   animation:section-fade auto ease-in-out both;
+   animation-timeline:view();
+ }
+ [data-fade="timed"]{transition:opacity .42s ease-in-out}
+ [data-fade="timed"].at-edge:not(:focus-within){opacity:0}
  #projects .bag-video h2{
    transform:translate3d(0,calc((50svh - var(--top) - var(--title)/2) * var(--lift,1)),0) scale(calc(1 + 1.1 * var(--lift,1)));
    transition:none;
  }
  .bag-video video{box-shadow:none}
- #projects .bag-video :is(p,video,.render-credit){opacity:var(--media-opacity,0);transition:none}
+ #projects .bag-video.running p{transition:opacity .32s ease-out}
+ #projects .bag-video.running :is(video,.render-credit){transition:opacity .38s .08s ease-out}
  .bag-video.running .bag-scroll{animation-delay:.4s}
 }
 
 .profile img,.card img{height:auto}
+@keyframes section-fade{
+ entry 0%,entry 20%,exit 80%,exit 100%{opacity:0}
+ entry 68%,exit 32%{opacity:1}
+}

@@ -11,8 +11,18 @@ export function useFilm(file:'highlights'|'bagalong'|'drive'){
     const render=file!=='drive'
     const mobile=matchMedia(mobileMedia).matches
     const rate=render && !mobile ? .85 : 1
-    player.defaultPlaybackRate=player.playbackRate=rate
-    if(file==='highlights')player.muted=true
+    const intro=file==='highlights'
+    player.defaultPlaybackRate=player.playbackRate=intro ? .5 : rate
+    function updateSpeed(){
+      // The opening title cuts to the following demo at two seconds.
+      const speed=player.currentTime<2 ? .5 : rate
+      if(player.playbackRate!==speed)player.playbackRate=speed
+    }
+    if(intro){
+      player.muted=true
+      player.addEventListener('timeupdate',updateSpeed)
+      player.addEventListener('seeked',updateSpeed)
+    }
     function exclusive(){
       document.querySelectorAll('video').forEach(other=>{
         if(other!==player && !other.paused)other.pause()
@@ -36,6 +46,8 @@ export function useFilm(file:'highlights'|'bagalong'|'drive'){
       nearby.disconnect()
       visibility.disconnect()
       player.removeEventListener('play',exclusive)
+      player.removeEventListener('timeupdate',updateSpeed)
+      player.removeEventListener('seeked',updateSpeed)
       player.pause()
     }
   },[file])

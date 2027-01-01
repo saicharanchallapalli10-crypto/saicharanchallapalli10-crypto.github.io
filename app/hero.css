@@ -50,10 +50,10 @@
  .hero-scene{padding-block:max(205px,27vw)}
 }
 @media(prefers-reduced-motion:no-preference){
- .wire{stroke-dasharray:100;animation:draw .62s ease-out backwards;animation-delay:inherit}
- .part{animation:place .28s .18s backwards}
- .spark{animation:flow .62s linear backwards;animation-delay:calc( .4s + var(--lag));filter:drop-shadow(0 0 4px #545454)}
- .identity,#home .explore{animation:appear .26s backwards}
+ .wire{stroke-dasharray:100;animation:draw 1.55s ease-out backwards;animation-delay:calc(.32s + var(--lag))}
+ .part{animation:place .6s .86s backwards}
+ .spark{animation:flow 1.4s linear backwards;animation-delay:calc(1.45s + var(--lag));filter:drop-shadow(0 0 4px #545454)}
+ .identity,#home .explore{animation:appear .38s .18s backwards}
  .identity:focus-within,.explore:focus{animation:none}
 }
 @media(hover:hover) and (pointer:fine) and (min-width:901px){
@@ -68,7 +68,7 @@
 .word{white-space:nowrap}
 .letter{display:inline-block}
 @media(prefers-reduced-motion:no-preference){
- .letter{animation:energize .25s ease-out backwards}
+ .letter{animation:energize .38s ease-out backwards}
 }
 @keyframes energize{
  0%{transform:translateY(.08em)}
@@ -78,14 +78,14 @@
 }
 
 .reset-current .spark{animation:none!important}
-.returning .spark{animation-delay:var(--lag)}
+.returning .spark{animation-duration:.86s;animation-delay:var(--lag)}
 
 
 .explore{font-size:clamp(19px,1.85vw,28px);letter-spacing:-.03em}
 @media(prefers-reduced-motion:no-preference){
  .intro-profile .explore:not(:focus):not(:hover){animation:breathe 2.4s ease-in-out infinite}
  #home .explore:not(:focus):not(:hover){
-   animation:appear .26s backwards, breathe 2.4s .3s ease-in-out infinite;
+   animation:appear .38s .18s backwards, breathe 2.4s .6s ease-in-out infinite;
  }
 }
 @keyframes breathe{0%,100%{opacity:1}50%{opacity:.78}}
